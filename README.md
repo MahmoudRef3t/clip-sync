@@ -9,7 +9,7 @@
 ## التشغيل
 
 ### 1) الويندوز
-1. فك الـ zip وشغّل `ClipSync.exe` (مش محتاج تنصيب ولا .NET).
+1. محتاج **.NET 8 Desktop Runtime** (x64) مرة واحدة: `winget install Microsoft.DotNet.DesktopRuntime.8` أو من dotnet.microsoft.com/download/dotnet/8.0. بعدها فك الـ zip وشغّل `ClipSync.exe`.
 2. أول مرة ويندوز هيطلب سماح للـ Firewall: اختار **Private networks** (شبكة البيت). لو الواي فاي معرّف "Public" الاتصال هيتحجب.
 3. هتظهر نافذة "ربط موبايل" فيها كود 6 أرقام. الأيقونة في الـ tray (جنب الساعة)، كليك شمال أو يمين بيفتح القائمة.
 
@@ -37,8 +37,9 @@
 **ويندوز** (يشتغل على Windows أو Linux):
 ```
 cd windows/ClipSync.Windows
-dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:EnableWindowsTargeting=true -o ../../publish-win
+dotnet publish -c Release -r win-x64 --self-contained false -p:EnableWindowsTargeting=true -o ../../publish
 ```
+(لنسخة مستقلة من غير تنصيب .NET: `--self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true`، حجمها حوالي 70 ميجا.)
 أو افتح `windows/ClipSync.sln` في Visual Studio 2022.
 
 **أندرويد:** محتاج JDK 17 وAndroid build-tools 34 وplatform 34 (`android.jar`). عدّل المسارات في أول `android/build.sh` ثم `./build.sh 1.0 1`. (أو انقل `src/` و`res/` و`AndroidManifest.xml` لمشروع Android Studio، مفيش مكتبات خارجية.)
